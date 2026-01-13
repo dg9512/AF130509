@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="zh-TW" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>比特幣對虛擬貨幣市場的影響</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&amp;family=Orbitron:wght@400;700;900&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    .font-display {
+      font-family: 'Orbitron', sans-serif;
+    }
+    
+    .font-body {
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(255, 107, 53, 0.4); }
+      50% { box-shadow: 0 0 40px rgba(255, 107, 53, 0.7); }
+    }
+    
+    @keyframes gradient-shift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    @keyframes count-up {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .animate-float {
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    .animate-pulse-glow {
+      animation: pulse-glow 2s ease-in-out infinite;
+    }
+    
+    .gradient-animate {
+      background-size: 200% 200%;
+      animation: gradient-shift 8s ease infinite;
+    }
+    
+    .card-hover {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-8px) scale(1.02);
+    }
+    
+    .stat-card {
+      backdrop-filter: blur(10px);
+    }
+    
+    .bitcoin-icon {
+      filter: drop-shadow(0 0 20px rgba(255, 107, 53, 0.5));
+    }
+    
+    .timeline-line {
+      background: linear-gradient(180deg, transparent, #FF6B35, transparent);
+    }
+    
+    .progress-bar {
+      transition: width 1.5s ease-out;
+    }
+    
+    .fade-in {
+      animation: count-up 0.8s ease-out forwards;
+    }
+    
+    .stagger-1 { animation-delay: 0.1s; }
+    .stagger-2 { animation-delay: 0.2s; }
+    .stagger-3 { animation-delay: 0.3s; }
+    .stagger-4 { animation-delay: 0.4s; }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-body">
+  <div id="app-wrapper" class="w-full h-full overflow-auto" style="background: #FFF5E6;"><!-- Hero Section -->
+   <section id="hero-section" class="relative min-h-screen flex items-center justify-center overflow-hidden"><!-- Animated Background -->
+    <div class="absolute inset-0 gradient-animate" style="background: linear-gradient(135deg, #FFF5E6 0%, #FFE8CC 25%, #FFDAB3 50%, #FFCC99 75%, #FFE8CC 100%);"></div><!-- Grid Pattern Overlay -->
+    <div class="absolute inset-0 opacity-10" style="background-image: linear-gradient(rgba(255, 107, 53, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 107, 53, 0.1) 1px, transparent 1px); background-size: 50px 50px;"></div><!-- Floating Particles -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+     <div class="absolute w-2 h-2 bg-orange-500 rounded-full opacity-30 animate-float" style="top: 20%; left: 10%; animation-delay: 0s;"></div>
+     <div class="absolute w-3 h-3 bg-red-400 rounded-full opacity-20 animate-float" style="top: 60%; left: 80%; animation-delay: 1s;"></div>
+     <div class="absolute w-2 h-2 bg-amber-500 rounded-full opacity-25 animate-float" style="top: 80%; left: 30%; animation-delay: 2s;"></div>
+     <div class="absolute w-4 h-4 bg-orange-400 rounded-full opacity-15 animate-float" style="top: 40%; left: 70%; animation-delay: 3s;"></div>
+    </div>
+    <div class="relative z-10 text-center px-4 max-w-6xl mx-auto"><!-- Bitcoin Logo -->
+     <div class="mb-8 animate-float">
+      <div class="inline-block p-6 rounded-full animate-pulse-glow" style="background: linear-gradient(135deg, #FF6B35 0%, #FF8C42 100%);">
+       <svg class="w-24 h-24 md:w-32 md:h-32 bitcoin-icon" viewbox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1.41 16.09V20h-1.67v-1.89c-1.71-.36-3.16-1.46-3.27-3.18h1.96c.1.93.82 1.62 2.02 1.62 1.33 0 1.86-.68 1.86-1.32 0-.84-.68-1.18-2.23-1.57-2.06-.51-3.44-1.23-3.44-3.09 0-1.45 1.14-2.51 2.83-2.85V6h1.67v1.71c1.63.35 2.62 1.45 2.68 2.89h-1.96c-.05-.79-.58-1.45-1.76-1.45-1.04 0-1.76.51-1.76 1.3 0 .73.59 1.06 2.08 1.41 2.15.5 3.6 1.25 3.6 3.22 0 1.68-1.3 2.65-3.06 2.95V18.09z" />
+       </svg>
+      </div>
+     </div>
+     <h1 id="main-title" class="font-display text-4xl md:text-6xl lg:text-7xl font-black mb-6 tracking-wider" style="color: #FF6B35; text-shadow: 0 0 40px rgba(255, 107, 53, 0.3);">比特幣的市場影響力</h1>
+     <p id="hero-subtitle" class="text-xl md:text-2xl mb-12 max-w-3xl mx-auto leading-relaxed" style="color: #5C3D2E;">探索數位黃金如何重塑全球虛擬貨幣生態系統</p><!-- Stats Preview -->
+     <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 max-w-4xl mx-auto">
+      <div class="stat-card rounded-2xl p-4 md:p-6 card-hover fade-in stagger-1" style="background: rgba(255, 255, 255, 0.6); border: 2px solid rgba(255, 107, 53, 0.3);">
+       <div class="text-2xl md:text-4xl font-display font-bold" style="color: #FF6B35;">
+        58%
+       </div>
+       <div class="text-sm md:text-base mt-2" style="color: #8B4513;">
+        市場主導地位
+       </div>
+      </div>
+      <div class="stat-card rounded-2xl p-4 md:p-6 card-hover fade-in stagger-2" style="background: rgba(255, 255, 255, 0.6); border: 2px solid rgba(255, 107, 53, 0.3);">
+       <div class="text-2xl md:text-4xl font-display font-bold" style="color: #FF6B35;">
+        16年
+       </div>
+       <div class="text-sm md:text-base mt-2" style="color: #8B4513;">
+        發展歷程
+       </div>
+      </div>
+      <div class="stat-card rounded-2xl p-4 md:p-6 card-hover fade-in stagger-3" style="background: rgba(255, 255, 255, 0.6); border: 2px solid rgba(255, 107, 53, 0.3);">
+       <div class="text-2xl md:text-4xl font-display font-bold" style="color: #FF6B35;">
+        $1.8T
+       </div>
+       <div class="text-sm md:text-base mt-2" style="color: #8B4513;">
+        市值規模
+       </div>
+      </div>
+      <div class="stat-card rounded-2xl p-4 md:p-6 card-hover fade-in stagger-4" style="background: rgba(255, 255, 255, 0.6); border: 2px solid rgba(255, 107, 53, 0.3);">
+       <div class="text-2xl md:text-4xl font-display font-bold" style="color: #FF6B35;">
+        全球
+       </div>
+       <div class="text-sm md:text-base mt-2" style="color: #8B4513;">
+        採用範圍
+       </div>
+      </div>
+     </div><!-- Scroll Indicator -->
+     <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+      <svg class="w-8 h-8" style="color: #FF6B35;" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+      </svg>
+     </div>
+    </div>
+   </section><!-- 2024 Latest News Section -->
+   <section class="py-16 px-4 relative" style="background: linear-gradient(135deg, #FFE8CC, #FFDAB3);">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-12">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-4" style="background: linear-gradient(135deg, #FF6B35, #FF8C42); color: white;">
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+       </svg><span class="font-semibold">2024 最新動態</span>
+      </div>
+      <h2 class="font-display text-3xl md:text-4xl font-bold" style="color: #FF6B35;">比特幣的 2024 年突破</h2>
+     </div>
+     <div class="grid md:grid-cols-3 gap-6"><!-- News Card 1 -->
+      <div class="rounded-3xl p-6 card-hover" style="background: rgba(255, 255, 255, 0.8); border: 2px solid rgba(255, 107, 53, 0.3);">
+       <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-4" style="background: linear-gradient(135deg, #FF6B35, #FF8C42);">
+        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+        </svg>
+       </div>
+       <h3 class="font-semibold text-lg mb-3" style="color: #2C1810;">現貨 ETF 里程碑</h3>
+       <p class="text-sm leading-relaxed mb-3" style="color: #5C3D2E;">2024 年 1 月美國 SEC 批准了 11 檔比特幣現貨 ETF，開啟機構投資新時代。截至 12 月，ETF 總資產管理規模已突破 $900 億美元。</p>
+       <div class="flex items-center gap-2 text-xs" style="color: #FF6B35;">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg><span>2024年1月</span>
+       </div>
+      </div><!-- News Card 2 -->
+      <div class="rounded-3xl p-6 card-hover" style="background: rgba(255, 255, 255, 0.8); border: 2px solid rgba(255, 107, 53, 0.3);">
+       <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-4" style="background: linear-gradient(135deg, #FF6B35, #FF8C42);">
+        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+       </div>
+       <h3 class="font-semibold text-lg mb-3" style="color: #2C1810;">第四次減半</h3>
+       <p class="text-sm leading-relaxed mb-3" style="color: #5C3D2E;">2024 年 4 月比特幣完成第四次減半，區塊獎勵從 6.25 BTC 降至 3.125 BTC。歷史數據顯示，減半後通常伴隨著長期價格上漲趨勢。</p>
+       <div class="flex items-center gap-2 text-xs" style="color: #FF6B35;">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg><span>2024年4月</span>
+       </div>
+      </div><!-- News Card 3 -->
+      <div class="rounded-3xl p-6 card-hover" style="background: rgba(255, 255, 255, 0.8); border: 2px solid rgba(255, 107, 53, 0.3);">
+       <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-4" style="background: linear-gradient(135deg, #FF6B35, #FF8C42);">
+        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+        </svg>
+       </div>
+       <h3 class="font-semibold text-lg mb-3" style="color: #2C1810;">創歷史新高</h3>
+       <p class="text-sm leading-relaxed mb-3" style="color: #5C3D2E;">2024 年 12 月比特幣價格突破 $108,000，創下歷史新高。機構投資者持續流入、全球通膨預期、以及美元走弱共同推動價格上漲。</p>
+       <div class="flex items-center gap-2 text-xs" style="color: #FF6B35;">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg><span>2024年12月</span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Market Dominance Section -->
+   <section class="py-20 px-4 relative" style="background: linear-gradient(180deg, #FFF5E6 0%, #FFE8CC 100%);">
+    <div class="max-w-6xl mx-auto">
+     <h2 id="section-dominance" class="font-display text-3xl md:text-5xl font-bold text-center mb-16" style="color: #FF6B35;">市場主導地位</h2>
+     <div class="grid md:grid-cols-2 gap-12 items-center"><!-- Chart Visualization -->
+      <div class="rounded-3xl p-8" style="background: rgba(255, 255, 255, 0.7); border: 2px solid rgba(255, 107, 53, 0.2);">
+       <h3 class="text-xl font-semibold mb-6" style="color: #2C1810;">加密貨幣市值佔比 (2024)</h3>
+       <div class="space-y-4">
+        <div class="relative">
+         <div class="flex justify-between text-sm mb-2" style="color: #8B4513;"><span>比特幣 (BTC)</span> <span>58%</span>
+         </div>
+         <div class="h-4 rounded-full overflow-hidden" style="background: #FFE8D6;">
+          <div class="progress-bar h-full rounded-full" style="width: 58%; background: linear-gradient(90deg, #FF6B35, #FF8C42);"></div>
+         </div>
+        </div>
+        <div class="relative">
+         <div class="flex justify-between text-sm mb-2" style="color: #8B4513;"><span>以太坊 (ETH)</span> <span>12%</span>
+         </div>
+         <div class="h-4 rounded-full overflow-hidden" style="background: #FFE8D6;">
+          <div class="progress-bar h-full rounded-full" style="width: 12%; background: linear-gradient(90deg, #627EEA, #8fa8f7);"></div>
+         </div>
+        </div>
+        <div class="relative">
+         <div class="flex justify-between text-sm mb-2" style="color: #8B4513;"><span>其他代幣</span> <span>30%</span>
+         </div>
+         <div class="h-4 rounded-full overflow-hidden" style="background: #FFE8D6;">
+          <div class="progress-bar h-full rounded-full" style="width: 30%; background: linear-gradient(90deg, #4ade80, #86efac);"></div>
+         </div>
+        </div>
+       </div><!-- Recent News Badge -->
+       <div class="mt-6 p-4 rounded-xl" style="background: linear-gradient(135deg, #FFF3E0, #FFE0B2); border-left: 4px solid #FF6B35;">
+        <div class="flex items-start gap-3">
+         <svg class="w-5 h-5 flex-shrink-0 mt-0.5" style="color: #FF6B35;" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+         </svg>
+         <div>
+          <div class="font-semibold text-sm mb-1" style="color: #2C1810;">
+           📊 2024 年 12 月數據
+          </div>
+          <div class="text-xs leading-relaxed" style="color: #5C3D2E;">
+           比特幣市佔率創下 2021 年以來新高，達到 58%。主要受到機構投資者增持、現貨 ETF 持續資金流入、以及投資者避險情緒升溫的推動。
+          </div>
+         </div>
+        </div>
+       </div><!-- Pie Chart SVG -->
+       <div class="mt-8 flex justify-center">
+        <svg class="w-48 h-48" viewbox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="transparent" stroke="#FF6B35" stroke-width="20" stroke-dasharray="145.3 105.8" stroke-dashoffset="0" transform="rotate(-90 50 50)" /> <circle cx="50" cy="50" r="40" fill="transparent" stroke="#627EEA" stroke-width="20" stroke-dasharray="30.2 220.9" stroke-dashoffset="-145.3" transform="rotate(-90 50 50)" /> <circle cx="50" cy="50" r="40" fill="transparent" stroke="#4ade80" stroke-width="20" stroke-dasharray="75.4 175.7" stroke-dashoffset="-175.5" transform="rotate(-90 50 50)" /> <circle cx="50" cy="50" r="25" fill="#FFF5E6" />
+        </svg>
+       </div>
+      </div><!-- Content -->
+      <div class="space-y-6">
+       <div class="rounded-2xl p-6 card-hover" style="background: rgba(255, 255, 255, 0.7); border: 2px solid rgba(255, 107, 53, 0.2);">
+        <div class="flex items-start gap-4">
+         <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, #FF6B35, #FF8C42);">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+          </svg>
+         </div>
+         <div>
+          <h4 class="font-semibold text-lg mb-2" style="color: #2C1810;">數位黃金地位鞏固</h4>
+          <p style="color: #5C3D2E;">比特幣被視為「數位黃金」，是投資者對抗通膨的首選工具。2024 年隨著全球央行持續寬鬆政策和美國國債規模攀升，比特幣的避險屬性更加凸顯，吸引大量機構資金流入。</p>
+         </div>
+        </div>
+       </div>
+       <div class="rounded-2xl p-6 card-hover" style="background: rgba(255, 255, 255, 0.7); border: 2px solid rgba(255, 107, 53, 0.2);">
+        <div class="flex items-start gap-4">
+         <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, #FF6B35, #FF8C42);">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+         </div>
+         <div>
+          <h4 class="font-semibold text-lg mb-2" style="color: #2C1810;">市場情緒主導者</h4>
+          <p style="color: #5C3D2E;">比特幣的價格波動直接影響投資者信心，牽動整個加密市場的資金流向。當 BTC 突破新高時，往往帶動山寨幣季節的到來。2024 年底的牛市就是最佳例證。</p>
+         </div>
+        </div>
+       </div>
+       <div class="rounded-2xl p-6 card-hover" style="background: rgba(255, 255, 255, 0.7); border: 2px solid rgba(255, 107, 53, 0.2);">
+        <div class="flex items-start gap-4">
+         <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, #FF6B35, #FF8C42);">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064" />
+          </svg>
+         </div>
+         <div>
+          <h4 class="font-semibold text-lg mb-2" style="color: #2C1810;">全球流通性領袖</h4>
+          <p style="color: #5C3D2E;">作為最廣泛被接受的加密貨幣，比特幣提供了無國界的價值轉移能力。目前已有超過 130 個國家的商家接受比特幣支付，薩爾瓦多和中非共和國更將其列為法定貨幣。</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Price Influence Section -->
+   <section class="py-20 px-4 relative" style="background: #FFE8CC;">
+    <div class="max-w-6xl mx-auto">
+     <h2 id="section-influence" class="font-display text-3xl md:text-5xl font-bold text-center mb-16" style="color: #FF6B35;">價格影響力分析</h2><!-- Correlation Cards -->
+     <div class="grid md:grid-cols-3 gap-6 mb-16">
+      <div class="rounded-3xl p-8 text-center card-hover" style="background: rgba(255, 255, 255, 0.8); border: 2px solid rgba(255, 107, 53, 0.3);">
+       <div class="w-20 h-20 mx-auto mb-6 rounded-2xl flex items-center justify-center" style="background: linear-gradient(135deg, #FF6B35, #FF8C42);">
+        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6" />
+        </svg>
+       </div>
+       <h3 class="font-bold text-xl mb-3" style="color: #2C1810;">比特幣上漲</h3>
+       <p class="mb-4" style="color: #5C3D2E;">當比特幣價格上漲時，通常帶動整體加密市場走高，投資者信心增強，資金流入山寨幣。</p>
+       <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full" style="background: rgba(34, 197, 94, 0.2); color: #16a34a;">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+        </svg><span class="font-semibold">市場走高</span>
+       </div>
+      </div>
+      <div class="rounded-3xl p-8 text-center card-hover" style="background: rgba(255, 255, 255, 0.8); border: 2px solid rgba(255, 107, 53, 0.3);">
+       <div class="w-20 h-20 mx-auto mb-6 rounded-2xl flex items-center justify-center" style="background: linear-gradient(135deg, #FF6B35, #FF8C42);">
+        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+        </svg>
+       </div>
+       <h3 class="font-bold text-xl mb-3" style="color: #2C1810;">比特幣下跌</h3>
+       <p class="mb-4" style="color: #5C3D2E;">當比特幣價格下跌時，山寨幣往往跌幅更大，市場恐慌情緒蔓延，投資者轉向穩定幣避險。</p>
+       <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full" style="background: rgba(239, 68, 68, 0.2); color: #dc2626;">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+        </svg><span class="font-semibold">連鎖反應</span>
+       </div>
+      </div>
+      <div class="rounded-3xl p-8 text-center card-hover" style="background: rgba(255, 255, 255, 0.8); border: 2px solid rgba(255, 107, 53, 0.3);">
+       <div class="w-20 h-20 mx-auto mb-6 rounded-2xl flex items-center justify-center" style="background: linear-gradient(135deg, #FF6B35, #FF8C42);">
+        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+        </svg>
+       </div>
+       <h3 class="font-bold text-xl mb-3" style="color: #2C1810;">山寨幣季節</h3>
+       <p class="mb-4" style="color: #5C3D2E;">比特幣穩定或橫盤整理時，資金可能流向其他加密貨幣，形成所謂的「山寨幣季節」(Altseason)。</p>
+       <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full" style="background: rgba(59, 130, 246, 0.2); color: #2563eb;">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+        </svg><span class="font-semibold">資金輪動</span>
+       </div>
+      </div>
+     </div><!-- Interactive Timeline -->
+     <div class="rounded-3xl p-8 md:p-12" style="background: rgba(255, 255, 255, 0.8); border: 2px solid rgba(255, 107, 53, 0.2);">
+      <h3 class="text-2xl font-bold text-center mb-12" style="color: #2C1810;">比特幣重要里程碑</h3>
+      <div class="relative"><!-- Timeline Line -->
+       <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-1 timeline-line hidden md:block"></div>
+       <div class="space-y-8"><!-- 2009 -->
+        <div class="flex flex-col md:flex-row items-start md:items-center gap-4">
+         <div class="md:w-1/2 md:text-right md:pr-8">
+          <div class="rounded-2xl p-6 card-hover inline-block" style="background: rgba(255, 140, 66, 0.15); border: 2px solid rgba(255, 107, 53, 0.3);">
+           <div class="font-display text-2xl font-bold" style="color: #FF6B35;">
+            2009
+           </div>
+           <h4 class="font-semibold mt-2" style="color: #2C1810;">比特幣誕生</h4>
+           <p class="text-sm mt-1" style="color: #5C3D2E;">中本聰發布比特幣白皮書，區塊鏈技術首次面世，開啟去中心化金融革命</p>
+          </div>
+         </div>
+         <div class="hidden md:flex w-4 h-4 rounded-full shadow-lg z-10" style="background: #FF6B35; box-shadow: 0 0 20px rgba(255, 107, 53, 0.5);"></div>
+         <div class="md:w-1/2"></div>
+        </div><!-- 2013 -->
+        <div class="flex flex-col md:flex-row items-start md:items-center gap-4">
+         <div class="md:w-1/2"></div>
+         <div class="hidden md:flex w-4 h-4 rounded-full shadow-lg z-10" style="background: #FF6B35; box-shadow: 0 0 20px rgba(255, 107, 53, 0.5);"></div>
+         <div class="md:w-1/2 md:pl-8">
+          <div class="rounded-2xl p-6 card-hover inline-block" style="background: rgba(255, 140, 66, 0.15); border: 2px solid rgba(255, 107, 53, 0.3);">
+           <div class="font-display text-2xl font-bold" style="color: #FF6B35;">
+            2013
+           </div>
+           <h4 class="font-semibold mt-2" style="color: #2C1810;">首次突破 $1,000</h4>
+           <p class="text-sm mt-1" style="color: #5C3D2E;">比特幣價值首次被主流認可，吸引大量投資者進場，開啟首波牛市</p>
+          </div>
+         </div>
+        </div><!-- 2017 -->
+        <div class="flex flex-col md:flex-row items-start md:items-center gap-4">
+         <div class="md:w-1/2 md:text-right md:pr-8">
+          <div class="rounded-2xl p-6 card-hover inline-block" style="background: rgba(255, 140, 66, 0.15); border: 2px solid rgba(255, 107, 53, 0.3);">
+           <div class="font-display text-2xl font-bold" style="color: #FF6B35;">
+            2017
+           </div>
+           <h4 class="font-semibold mt-2" style="color: #2C1810;">ICO 熱潮</h4>
+           <p class="text-sm mt-1" style="color: #5C3D2E;">比特幣帶動 ICO 狂潮，數千種代幣誕生，價格飆漲至 $20,000</p>
+          </div>
+         </div>
+         <div class="hidden md:flex w-4 h-4 rounded-full shadow-lg z-10" style="background: #FF6B35; box-shadow: 0 0 20px rgba(255, 107, 53, 0.5);"></div>
+         <div class="md:w-1/2"></div>
+        </div><!-- 2021 -->
+        <div class="flex flex-col md:flex-row items-start md:items-center gap-4">
+         <div class="md:w-1/2"></div>
+         <div class="hidden md:flex w-4 h-4 rounded-full shadow-lg z-10" style="background: #FF6B35; box-shadow: 0 0 20px rgba(255, 107, 53, 0.5);"></div>
+         <div class="md:w-1/2 md:pl-8">
+          <div class="rounded-2xl p-6 card-hover inline-block" style="background: rgba(255, 140, 66, 0.15); border: 2px solid rgba(255, 107, 53, 0.3);">
+           <div class="font-display text-2xl font-bold" style="color: #FF6B35;">
+            2021
+           </div>
+           <h4 class="font-semibold mt-2" style="color: #2C1810;">機構投資湧入</h4>
+           <p class="text-sm mt-1" style="color: #5C3D2E;">特斯拉、MicroStrategy 等企業大量購入比特幣，價格突破 $69,000</p>
+          </div>
+         </div>
+        </div><!-- 2024 ETF -->
+        <div class="flex flex-col md:flex-row items-start md:items-center gap-4">
+         <div class="md:w-1/2 md:text-right md:pr-8">
+          <div class="rounded-2xl p-6 card-hover inline-block" style="background: rgba(255, 140, 66, 0.15); border: 2px solid rgba(255, 107, 53, 0.3);">
+           <div class="font-display text-2xl font-bold" style="color: #FF6B35;">
+            2024 年 1 月
+           </div>
+           <h4 class="font-semibold mt-2" style="color: #2C1810;">現貨 ETF 獲批</h4>
+           <p class="text-sm mt-1" style="color: #5C3D2E;">美國 SEC 批准 11 檔比特幣現貨 ETF，開啟主流投資新紀元</p>
+          </div>
+         </div>
+         <div class="hidden md:flex w-4 h-4 rounded-full shadow-lg z-10 animate-pulse" style="background: #FF6B35; box-shadow: 0 0 20px rgba(255, 107, 53, 0.5);"></div>
+         <div class="md:w-1/2"></div>
+        </div><!-- 2024 Halving -->
+        <div class="flex flex-col md:flex-row items-start md:items-center gap-4">
+         <div class="md:w-1/2"></div>
+         <div class="hidden md:flex w-4 h-4 rounded-full shadow-lg z-10 animate-pulse" style="background: #FF6B35; box-shadow: 0 0 20px rgba(255, 107, 53, 0.5);"></div>
+         <div class="md:w-1/2 md:pl-8">
+          <div class="rounded-2xl p-6 card-hover inline-block" style="background: rgba(255, 140, 66, 0.15); border: 2px solid rgba(255, 107, 53, 0.3);">
+           <div class="font-display text-2xl font-bold" style="color: #FF6B35;">
+            2024 年 4 月
+           </div>
+           <h4 class="font-semibold mt-2" style="color: #2C1810;">第四次減半</h4>
+           <p class="text-sm mt-1" style="color: #5C3D2E;">區塊獎勵降至 3.125 BTC，供應減少推動長期價格上漲預期</p>
+          </div>
+         </div>
+        </div><!-- 2024 ATH -->
+        <div class="flex flex-col md:flex-row items-start md:items-center gap-4">
+         <div class="md:w-1/2 md:text-right md:pr-8">
+          <div class="rounded-2xl p-6 card-hover inline-block" style="background: linear-gradient(135deg, #FF6B35, #FF8C42); box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);">
+           <div class="font-display text-2xl font-bold text-white">
+            2024 年 12 月
+           </div>
+           <h4 class="font-semibold mt-2 text-white">創歷史新高 🚀</h4>
+           <p class="text-sm mt-1 text-white">比特幣突破 $108,000，市值超過 $1.8 兆，確立數位黃金地位</p>
+          </div>
+         </div>
+         <div class="hidden md:flex w-6 h-6 rounded-full shadow-lg z-10 animate-pulse" style="background: #FFD700; box-shadow: 0 0 30px rgba(255, 215, 0, 0.8);"></div>
+         <div class="md:w-1/2"></div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Innovation Section -->
+   <section class="py-20 px-4 relative" style="background: linear-gradient(180deg, #FFE8CC 0%, #FFF5E6 100%);">
+    <div class="max-w-6xl mx-auto">
+     <h2 id="section-innovation" class="font-display text-3xl md:text-5xl font-bold text-center mb-16" style="color: #FF6B35;">技術創新影響</h2>
+     <div class="grid md:grid-cols-2 gap-8"><!-- Left Column -->
+      <div class="space-y-6">
+       <div class="rounded-3xl p-8 card-hover" style="background: rgba(255, 255, 255, 0.8); border: 2px solid rgba(255, 107, 53, 0.2);">
+        <div class="flex items-center gap-4 mb-6">
+         <div class="w-14 h-14 rounded-2xl flex items-center justify-center" style="background: linear-gradient(135deg, #FF6B35, #FF8C42);">
+          <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+          </svg>
+         </div>
+         <h3 class="text-xl font-bold" style="color: #2C1810;">區塊鏈技術的先驅</h3>
+        </div>
+        <p class="leading-relaxed mb-4" style="color: #5C3D2E;">比特幣的區塊鏈技術為整個加密產業奠定了基礎。去中心化、不可篡改、透明公開的特性，啟發了無數後續項目的創新，包括智能合約平台、DeFi 協議、NFT 市場等。</p>
+        <div class="flex flex-wrap gap-2"><span class="px-3 py-1 rounded-full text-xs font-medium" style="background: rgba(255, 107, 53, 0.15); color: #FF6B35;">去中心化</span> <span class="px-3 py-1 rounded-full text-xs font-medium" style="background: rgba(255, 107, 53, 0.15); color: #FF6B35;">不可篡改</span> <span class="px-3 py-1 rounded-full text-xs font-medium" style="background: rgba(255, 107, 53, 0.15); color: #FF6B35;">透明公開</span>
+        </div>
+       </div>
+       <div class="rounded-3xl p-8 card-hover" style="background: rgba(255, 255, 255, 0.8); border: 2px solid rgba(255, 107, 53, 0.2);">
+        <div class="flex items-center gap-4 mb-6">
+         <div class="w-14 h-14 rounded-2xl flex items-center justify-center" style="background: linear-gradient(135deg, #FF6B35, #FF8C42);">
+          <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+         </div>
+         <h3 class="text-xl font-bold" style="color: #2C1810;">安全標準典範</h3>
+        </div>
+        <p class="leading-relaxed mb-4" style="color: #5C3D2E;">比特幣的 SHA-256 加密和工作量證明機制，建立了加密貨幣安全的黃金標準。16 年來從未被攻破，證明了其設計的穩健性。全球礦工網絡提供的算力保護，使其成為最安全的區塊鏈網絡。</p>
+        <div class="flex flex-wrap gap-2"><span class="px-3 py-1 rounded-full text-xs font-medium" style="background: rgba(34, 197, 94, 0.15); color: #16a34a;">SHA-256</span> <span class="px-3 py-1 rounded-full text-xs font-medium" style="background: rgba(34, 197, 94, 0.15); color: #16a34a;">PoW 共識</span> <span class="px-3 py-1 rounded-full text-xs font-medium" style="background: rgba(34, 197, 94, 0.15); color: #16a34a;">零攻破紀錄</span>
+        </div>
+       </div>
+      </div><!-- Right Column -->
+      <div class="space-y-6">
+       <div class="rounded-3xl p-8 card-hover" style="background: rgba(255, 255, 255, 0.8); border: 2px solid rgba(255, 107, 53, 0.2);">
+        <div class="flex items-center gap-4 mb-6">
+         <div class="w-14 h-14 rounded-2xl flex items-center justify-center" style="background: linear-gradient(135deg, #FF6B35, #FF8C42);">
+          <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+         </div>
+         <h3 class="text-xl font-bold" style="color: #2C1810;">閃電網路創新</h3>
+        </div>
+        <p class="leading-relaxed mb-4" style="color: #5C3D2E;">Layer 2 解決方案的閃電網路，展示了如何在不犧牲去中心化的前提下擴展區塊鏈，影響了眾多擴容解決方案的發展。目前閃電網路節點超過 15,000 個，支援即時支付和微支付場景。</p>
+        <div class="flex flex-wrap gap-2"><span class="px-3 py-1 rounded-full text-xs font-medium" style="background: rgba(59, 130, 246, 0.15); color: #2563eb;">Layer 2</span> <span class="px-3 py-1 rounded-full text-xs font-medium" style="background: rgba(59, 130, 246, 0.15); color: #2563eb;">即時支付</span> <span class="px-3 py-1 rounded-full text-xs font-medium" style="background: rgba(59, 130, 246, 0.15); color: #2563eb;">低手續費</span>
+        </div>
+       </div>
+       <div class="rounded-3xl p-8 card-hover" style="background: rgba(255, 255, 255, 0.8); border: 2px solid rgba(255, 107, 53, 0.2);">
+        <div class="flex items-center gap-4 mb-6">
+         <div class="w-14 h-14 rounded-2xl flex items-center justify-center" style="background: linear-gradient(135deg, #FF6B35, #FF8C42);">
+          <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+          </svg>
+         </div>
+         <h3 class="text-xl font-bold" style="color: #2C1810;">DeFi 生態啟發</h3>
+        </div>
+        <p class="leading-relaxed mb-4" style="color: #5C3D2E;">比特幣的去中心化理念催生了 DeFi（去中心化金融）運動，從借貸、交易到衍生品，重新定義了金融服務的可能性。2024 年 DeFi 總鎖倉價值 (TVL) 超過 $900 億美元，顯示去中心化金融的蓬勃發展。</p>
+        <div class="flex flex-wrap gap-2"><span class="px-3 py-1 rounded-full text-xs font-medium" style="background: rgba(168, 85, 247, 0.15); color: #9333ea;">去中心化</span> <span class="px-3 py-1 rounded-full text-xs font-medium" style="background: rgba(168, 85, 247, 0.15); color: #9333ea;">無需許可</span> <span class="px-3 py-1 rounded-full text-xs font-medium" style="background: rgba(168, 85, 247, 0.15); color: #9333ea;">全球化</span>
+        </div>
+       </div>
+      </div>
+     </div><!-- Institutional Adoption Section -->
+     <div class="mt-12 rounded-3xl p-8 md:p-12" style="background: linear-gradient(135deg, #FFF3E0, #FFE0B2); border: 3px solid rgba(255, 107, 53, 0.3);">
+      <h3 class="text-2xl font-bold text-center mb-8" style="color: #2C1810;">🏢 2024 機構採用趨勢</h3>
+      <div class="grid md:grid-cols-3 gap-6">
+       <div class="text-center p-6 rounded-2xl" style="background: rgba(255, 255, 255, 0.6);">
+        <div class="text-4xl font-display font-bold mb-2" style="color: #FF6B35;">
+         $90B+
+        </div>
+        <div class="text-sm font-semibold mb-2" style="color: #2C1810;">
+         ETF 資產規模
+        </div>
+        <p class="text-xs" style="color: #5C3D2E;">11 檔現貨 ETF 累積資產</p>
+       </div>
+       <div class="text-center p-6 rounded-2xl" style="background: rgba(255, 255, 255, 0.6);">
+        <div class="text-4xl font-display font-bold mb-2" style="color: #FF6B35;">
+         50+
+        </div>
+        <div class="text-sm font-semibold mb-2" style="color: #2C1810;">
+         上市公司持有
+        </div>
+        <p class="text-xs" style="color: #5C3D2E;">包含微策略、特斯拉等</p>
+       </div>
+       <div class="text-center p-6 rounded-2xl" style="background: rgba(255, 255, 255, 0.6);">
+        <div class="text-4xl font-display font-bold mb-2" style="color: #FF6B35;">
+         130+
+        </div>
+        <div class="text-sm font-semibold mb-2" style="color: #2C1810;">
+         國家採用
+        </div>
+        <p class="text-xs" style="color: #5C3D2E;">全球商家接受支付</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="py-12 px-4" style="background: #FFE8CC; border-top: 2px solid rgba(255, 107, 53, 0.2);">
+    <div class="max-w-6xl mx-auto text-center">
+     <div class="flex items-center justify-center gap-3 mb-6">
+      <div class="w-10 h-10 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, #FF6B35, #FF8C42);">
+       <svg class="w-6 h-6 text-white" viewbox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1.41 16.09V20h-1.67v-1.89c-1.71-.36-3.16-1.46-3.27-3.18h1.96c.1.93.82 1.62 2.02 1.62 1.33 0 1.86-.68 1.86-1.32 0-.84-.68-1.18-2.23-1.57-2.06-.51-3.44-1.23-3.44-3.09 0-1.45 1.14-2.51 2.83-2.85V6h1.67v1.71c1.63.35 2.62 1.45 2.68 2.89h-1.96c-.05-.79-.58-1.45-1.76-1.45-1.04 0-1.76.51-1.76 1.3 0 .73.59 1.06 2.08 1.41 2.15.5 3.6 1.25 3.6 3.22 0 1.68-1.3 2.65-3.06 2.95V18.09z" />
+       </svg>
+      </div><span class="font-display text-xl font-bold" style="color: #FF6B35;">Bitcoin Market Impact</span>
+     </div>
+     <p class="text-sm mb-2" style="color: #5C3D2E;">探索比特幣如何影響虛擬貨幣市場</p>
+     <p class="text-xs" style="color: #8B4513;">© 2024 本網站僅供教育與資訊用途 | 數據更新至 2024 年 12 月</p>
+    </div>
+   </footer>
+  </div>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      main_title: '比特幣的市場影響力',
+      hero_subtitle: '探索數位黃金如何重塑全球虛擬貨幣生態系統',
+      section_dominance: '市場主導地位',
+      section_influence: '價格影響力分析',
+      section_innovation: '技術創新影響',
+      primary_color: '#FF6B35',
+      background_color: '#FFF5E6',
+      text_color: '#2C1810',
+      secondary_surface: '#FFE8D6',
+      accent_color: '#FF8C42',
+      font_family: 'Noto Sans TC',
+      font_size: 16
+    };
+    
+    // Apply configuration to UI
+    async function onConfigChange(config) {
+      const primaryColor = config.primary_color || defaultConfig.primary_color;
+      const backgroundColor = config.background_color || defaultConfig.background_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const secondarySurface = config.secondary_surface || defaultConfig.secondary_surface;
+      const accentColor = config.accent_color || defaultConfig.accent_color;
+      const fontFamily = config.font_family || defaultConfig.font_family;
+      const fontSize = config.font_size || defaultConfig.font_size;
+      
+      // Update text content
+      document.getElementById('main-title').textContent = config.main_title || defaultConfig.main_title;
+      document.getElementById('hero-subtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+      document.getElementById('section-dominance').textContent = config.section_dominance || defaultConfig.section_dominance;
+      document.getElementById('section-influence').textContent = config.section_influence || defaultConfig.section_influence;
+      document.getElementById('section-innovation').textContent = config.section_innovation || defaultConfig.section_innovation;
+      
+      // Update colors
+      document.getElementById('main-title').style.color = primaryColor;
+      document.getElementById('main-title').style.textShadow = `0 0 40px ${primaryColor}33`;
+      document.getElementById('section-dominance').style.color = primaryColor;
+      document.getElementById('section-influence').style.color = primaryColor;
+      document.getElementById('section-innovation').style.color = primaryColor;
+      
+      // Update app wrapper background
+      document.getElementById('app-wrapper').style.background = backgroundColor;
+      
+      // Update hero section background
+      const heroSection = document.getElementById('hero-section');
+      const gradientBg = heroSection.querySelector('.gradient-animate');
+      if (gradientBg) {
+        gradientBg.style.background = `linear-gradient(135deg, ${backgroundColor} 0%, ${secondarySurface} 25%, #FFDAB3 50%, #FFCC99 75%, ${secondarySurface} 100%)`;
+      }
+      
+      // Update stat cards color
+      document.querySelectorAll('.stat-card .font-display').forEach(el => {
+        el.style.color = primaryColor;
+      });
+      
+      // Update font family
+      const baseFontStack = 'sans-serif';
+      document.body.style.fontFamily = `${fontFamily}, ${baseFontStack}`;
+      
+      // Update font sizes proportionally
+      document.getElementById('main-title').style.fontSize = `${fontSize * 3.5}px`;
+      document.getElementById('hero-subtitle').style.fontSize = `${fontSize * 1.25}px`;
+      document.querySelectorAll('h2').forEach(el => {
+        el.style.fontSize = `${fontSize * 2.5}px`;
+      });
+      document.querySelectorAll('h3').forEach(el => {
+        el.style.fontSize = `${fontSize * 1.25}px`;
+      });
+      document.querySelectorAll('h4').forEach(el => {
+        el.style.fontSize = `${fontSize * 1.125}px`;
+      });
+      document.querySelectorAll('p').forEach(el => {
+        el.style.fontSize = `${fontSize}px`;
+      });
+    }
+    
+    // Map config to capabilities
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => config.secondary_surface || defaultConfig.secondary_surface,
+            set: (value) => {
+              config.secondary_surface = value;
+              window.elementSdk.setConfig({ secondary_surface: value });
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => config.primary_color || defaultConfig.primary_color,
+            set: (value) => {
+              config.primary_color = value;
+              window.elementSdk.setConfig({ primary_color: value });
+            }
+          },
+          {
+            get: () => config.accent_color || defaultConfig.accent_color,
+            set: (value) => {
+              config.accent_color = value;
+              window.elementSdk.setConfig({ accent_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (value) => {
+            config.font_family = value;
+            window.elementSdk.setConfig({ font_family: value });
+          }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (value) => {
+            config.font_size = value;
+            window.elementSdk.setConfig({ font_size: value });
+          }
+        }
+      };
+    }
+    
+    // Map config to edit panel values
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ['main_title', config.main_title || defaultConfig.main_title],
+        ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle],
+        ['section_dominance', config.section_dominance || defaultConfig.section_dominance],
+        ['section_influence', config.section_influence || defaultConfig.section_influence],
+        ['section_innovation', config.section_innovation || defaultConfig.section_innovation]
+      ]);
+    }
+    
+    // Initialize SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+    
+    // Add scroll animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+    
+    document.querySelectorAll('.card-hover').forEach(card => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(20px)';
+      card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(card);
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9bd5ff1e331a842d',t:'MTc2ODMxODg3My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
